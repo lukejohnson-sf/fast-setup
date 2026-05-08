@@ -92,11 +92,13 @@ if ! command -v claude &>/dev/null; then
   echo -e "  Install skills manually after setting up Claude Code:\n"
   echo -e "    ${BOLD}claude plugin marketplace add SalesforceCommerceCloud/b2c-developer-tooling${NC}"
   echo -e "    ${BOLD}claude plugin install b2c-cli${NC}"
-  echo -e "    ${BOLD}claude plugin install b2c${NC}\n"
+  echo -e "    ${BOLD}claude plugin install b2c${NC}"
+  echo -e "    ${BOLD}claude plugin install storefront-next${NC}\n"
 else
   claude plugin marketplace add SalesforceCommerceCloud/b2c-developer-tooling
   claude plugin install b2c-cli
   claude plugin install b2c
+  claude plugin install storefront-next
   ok "SFCC Agent Skills installed"
 fi
 
