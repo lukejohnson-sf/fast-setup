@@ -85,6 +85,21 @@ if ! gh auth status &>/dev/null; then
 fi
 ok "GitHub authenticated ($(gh auth status 2>&1 | grep 'Logged in' | xargs))"
 
+# ── 4. SFCC Agent Skills ──────────────────────────────────────────────────────
+step "Installing SFCC Agent Skills for Claude Code"
+if ! command -v claude &>/dev/null; then
+  echo -e "${YELLOW}  Claude Code CLI not found — skipping automatic install.${NC}"
+  echo -e "  Install skills manually after setting up Claude Code:\n"
+  echo -e "    ${BOLD}claude plugin marketplace add SalesforceCommerceCloud/b2c-developer-tooling${NC}"
+  echo -e "    ${BOLD}claude plugin install b2c-cli${NC}"
+  echo -e "    ${BOLD}claude plugin install b2c${NC}\n"
+else
+  claude plugin marketplace add SalesforceCommerceCloud/b2c-developer-tooling
+  claude plugin install b2c-cli
+  claude plugin install b2c
+  ok "SFCC Agent Skills installed"
+fi
+
 if [[ "$IN_REPO" == true ]]; then
   # ── 5. .env setup ──────────────────────────────────────────────────────────
   step "Configuring environment (.env)"
